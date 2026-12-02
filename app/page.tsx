@@ -212,7 +212,7 @@ export default function Dashboard() {
                         <p className="font-semibold text-danger-900">
                           {alert.title}
                         </p>
-                        <p className="text-sm text-danger-800 mt-1">
+                        <p className="text-base text-danger-800 mt-1">
                           {alert.institution} •{" "}
                           {formatDateTimeNG(alert.timestamp)}
                         </p>
@@ -276,7 +276,7 @@ export default function Dashboard() {
                 {Object.entries(lifecycle.data as AlertLifecycleResponse).map(
                   ([stage, count]: [string, number]) => (
                     <div key={stage} className="flex items-center justify-between p-2">
-                      <span className="text-sm text-text-secondary capitalize">
+                      <span className="text-base text-text-secondary capitalize">
                         {stage.replace(/_/g, " ")}
                       </span>
                       <Badge variant="primary">{count}</Badge>
@@ -308,7 +308,7 @@ export default function Dashboard() {
                             : "bg-bg-tertiary"
                         }`}
                       >
-                        <span className="text-sm font-semibold">
+                        <span className="text-base font-semibold">
                           {idx + 1}. {institution.institution}
                         </span>
                         <Badge

@@ -313,7 +313,7 @@ export default function CaseDetail() {
         <div className="mb-6">
           <button
             onClick={() => router.back()}
-            className="text-primary hover:text-primary-dark text-sm font-medium"
+            className="text-primary hover:text-primary-dark text-base font-medium"
           >
             ← Back to Cases
           </button>
@@ -329,7 +329,7 @@ export default function CaseDetail() {
         <div className="mb-6">
           <button
             onClick={() => router.back()}
-            className="text-primary hover:text-primary-dark text-sm font-medium"
+            className="text-primary hover:text-primary-dark text-base font-medium"
           >
             ← Back to Cases
           </button>
@@ -350,7 +350,7 @@ export default function CaseDetail() {
         <div>
           <button
             onClick={() => router.back()}
-            className="text-primary hover:text-primary-dark text-sm font-medium mb-3"
+            className="text-primary hover:text-primary-dark text-base font-medium mb-3"
           >
             ← Back to Cases
           </button>
@@ -508,7 +508,7 @@ export default function CaseDetail() {
                 discussion.map((msg, idx) => (
                   <div
                     key={idx}
-                    className="text-sm text-text-primary border-l-2 border-primary pl-3"
+                    className="text-base text-text-primary border-l-2 border-primary pl-3"
                   >
                     {msg}
                   </div>
@@ -629,7 +629,7 @@ export default function CaseDetail() {
                 {attachments.map((attachment) => (
                   <div
                     key={attachment.id}
-                    className="flex items-center justify-between bg-bg-secondary p-2 rounded text-sm"
+                    className="flex items-center justify-between bg-bg-secondary p-2 rounded text-base"
                   >
                     <div className="min-w-0 pr-3">
                       <a

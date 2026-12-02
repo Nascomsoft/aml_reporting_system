@@ -355,7 +355,7 @@ export default function RegulatorPage() {
             <Card>
               <h3 className="heading-4 text-primary m-0 mb-4">Submission Trend (Last 7 Days)</h3>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+                <table className="w-full text-base">
                   <thead>
                     <tr className="border-b border-bg-secondary">
                       <th className="text-left py-2 px-2 font-semibold text-text-secondary">Date</th>
@@ -449,7 +449,7 @@ export default function RegulatorPage() {
                   {complianceMetrics.map((m, idx) => (
                     <div key={idx}>
                       <div className="flex items-center justify-between mb-2">
-                        <p className="text-sm font-semibold">{m.metric}</p>
+                        <p className="text-base font-semibold">{m.metric}</p>
                         <Badge variant={getMetricStatus(m.status)}>
                           {m.actual}/{m.target}
                         </Badge>
@@ -568,7 +568,7 @@ export default function RegulatorPage() {
                     header: "Avg Review",
                     width: "15%",
                     render: (value) => (
-                      <span className="text-sm">{value}d</span>
+                      <span className="text-base">{value}d</span>
                     ),
                   },
                   {
@@ -648,7 +648,7 @@ export default function RegulatorPage() {
                   header: "Submitted By",
                   width: "15%",
                   render: (value) => (
-                    <span className="text-sm">{value}</span>
+                    <span className="text-base">{value}</span>
                   ),
                 },
                 {
@@ -862,7 +862,7 @@ export default function RegulatorPage() {
         {selectedSubmission && (
           <div className="space-y-4">
             <Card noPadding>
-              <div className="bg-bg-secondary p-4 space-y-2 text-sm">
+              <div className="bg-bg-secondary p-4 space-y-2 text-base">
                 <div className="flex justify-between">
                   <span className="text-text-secondary">STR ID:</span>
                   <code className="text-xs">{selectedSubmission.id}</code>
@@ -889,7 +889,7 @@ export default function RegulatorPage() {
             </Card>
 
             <div>
-              <label className="block text-sm font-semibold text-primary mb-2">
+              <label className="block text-base font-semibold text-primary mb-2">
                 Review Notes
               </label>
               <textarea

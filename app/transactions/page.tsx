@@ -344,7 +344,7 @@ export default function TransactionsPage() {
       accessor: "riskScore",
       width: "12%",
       format: (v: number) => (
-        <span className={`px-2 py-1 rounded text-sm font-medium ${getRiskScoreBadgeColor(v)}`}>
+        <span className={`px-2 py-1 rounded text-base font-medium ${getRiskScoreBadgeColor(v)}`}>
           {v}
         </span>
       ),
@@ -354,7 +354,7 @@ export default function TransactionsPage() {
       accessor: "status",
       width: "12%",
       format: (v: string) => (
-        <span className={`px-2 py-1 rounded text-sm font-medium ${getStatusBadgeColor(v)}`}>
+        <span className={`px-2 py-1 rounded text-base font-medium ${getStatusBadgeColor(v)}`}>
           {v}
         </span>
       ),
@@ -367,7 +367,7 @@ export default function TransactionsPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="w-full px-8 py-8">
       <div className="mb-8">
         <h1 className="text-4xl font-bold mb-2">Transactions</h1>
         <p className="text-gray-600">View all {user?.role === "compliance_officer" ? "your institution's" : "system"} transactions</p>
@@ -376,10 +376,10 @@ export default function TransactionsPage() {
       {/* Real-Time Simulation Section */}
       <Card className="mb-6 border border-blue-200 bg-blue-50">
         <div className="p-4 border-b border-blue-200 mb-4">
-          <h2 className="text-lg font-semibold text-blue-900 mb-2">
+          <h2 className="text-lg font-semibold mb-2">
             ⚡ Real-Time Transaction Simulation
           </h2>
-          <p className="text-sm text-blue-800">
+          <p className="text-base">
             Generate realistic simulated transactions and watch for AML rule violations in real-time. New transactions appear every 5-10 seconds.
           </p>
         </div>
@@ -464,10 +464,10 @@ export default function TransactionsPage() {
 
       <Card>
         <div className="mb-4 flex justify-between items-center">
-          <div className="text-sm text-gray-600">
+          <div className="text-base text-gray-600">
             Showing {transactions.length > 0 ? offset + 1 : 0} to {Math.min(offset + limit, total)} of {total} transactions
           </div>
-          <div className="text-sm text-gray-600">
+          <div className="text-base text-gray-600">
             Page {page} of {totalPages || 1}
           </div>
         </div>
@@ -487,7 +487,7 @@ export default function TransactionsPage() {
                 <thead>
                   <tr className="border-b border-gray-200 bg-gray-50">
                     {tableColumns.map((col) => (
-                      <th key={col.header} style={{ width: col.width }} className="px-6 py-3 text-left text-sm font-semibold text-gray-900">
+                      <th key={col.header} style={{ width: col.width }} className="px-6 py-3 text-left text-base font-semibold text-gray-900">
                         {col.header}
                       </th>
                     ))}
@@ -500,7 +500,7 @@ export default function TransactionsPage() {
                         // eslint-disable-next-line @typescript-eslint/no-explicit-any
                         const value = col.accessor.split(".").reduce((obj: any, key) => obj?.[key], tx);
                         return (
-                          <td key={`${tx.id}-${col.header}`} style={{ width: col.width }} className="px-6 py-4 text-sm text-white">
+                          <td key={`${tx.id}-${col.header}`} style={{ width: col.width }} className="px-6 py-4 text-base">
                             {col.format ? (col.format as unknown as (val: unknown) => React.ReactNode)(value) : value}
                           </td>
                         );
@@ -525,14 +525,14 @@ export default function TransactionsPage() {
               <div className="flex flex-wrap justify-center gap-2 px-3">
                 {paginationItems.map((item, index) =>
                   item === "ellipsis" ? (
-                    <span key={`ellipsis-${index}`} className="px-2 py-1 text-sm text-gray-500">
+                    <span key={`ellipsis-${index}`} className="px-2 py-1 text-base text-gray-500">
                       ...
                     </span>
                   ) : (
                     <button
                       key={item}
                       onClick={() => setPage(item)}
-                      className={`px-3 py-1 rounded text-sm font-medium ${
+                      className={`px-3 py-1 rounded text-base font-medium ${
                         item === page ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-900 hover:bg-gray-200"
                       }`}
                     >

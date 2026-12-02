@@ -535,7 +535,7 @@ export default function CreateSTR() {
         <div>
           <button
             onClick={() => router.back()}
-            className="text-primary hover:text-primary-dark text-sm font-medium mb-3"
+            className="text-primary hover:text-primary-dark text-base font-medium mb-3"
           >
             ← Back
           </button>
@@ -600,7 +600,7 @@ export default function CreateSTR() {
               </Badge>
             </div>
             {strDraft.regulatorStatus && (
-              <p className="text-sm text-text-secondary">
+              <p className="text-base text-text-secondary">
                 {strDraft.regulatorStatus}
               </p>
             )}
@@ -699,7 +699,7 @@ export default function CreateSTR() {
                   </div>
                   <div className="col-span-2">
                     <p className="text-xs text-text-secondary mb-1">Route</p>
-                    <p className="font-semibold text-sm">
+                    <p className="font-semibold text-base">
                       {strDraft.transactionSummary.origin} →{" "}
                       {strDraft.transactionSummary.destination}
                     </p>
@@ -719,7 +719,7 @@ export default function CreateSTR() {
                     >
                       <div className="flex items-start justify-between mb-2">
                         <div>
-                          <p className="font-semibold text-sm">{rule.ruleName}</p>
+                          <p className="font-semibold text-base">{rule.ruleName}</p>
                           <p className="text-xs text-text-secondary mt-1">
                             {rule.description}
                           </p>
@@ -762,7 +762,7 @@ export default function CreateSTR() {
                     className="p-3 bg-bg-secondary rounded-lg border border-border"
                   >
                     <div className="flex items-start justify-between mb-2">
-                      <p className="font-semibold text-sm">{dev.metric}</p>
+                      <p className="font-semibold text-base">{dev.metric}</p>
                       <Badge
                         variant={
                           dev.riskLevel === "Critical"
@@ -803,7 +803,7 @@ export default function CreateSTR() {
               <h3 className="heading-4 text-primary m-0 mb-4">
                 Suspicion Narrative
               </h3>
-              <p className="text-sm text-text-secondary mb-3">
+              <p className="text-base text-text-secondary mb-3">
                 Provide detailed explanation of suspicions based on transaction
                 patterns and behavioral deviations.
               </p>
@@ -844,7 +844,7 @@ export default function CreateSTR() {
               <h3 className="heading-4 text-primary m-0 mb-4">
                 Supporting Evidence
               </h3>
-              <p className="text-sm text-text-secondary mb-4">
+              <p className="text-base text-text-secondary mb-4">
                 Upload PDF or image evidence supporting your suspicion.
               </p>
 
@@ -877,7 +877,7 @@ export default function CreateSTR() {
 
               {strDraft.evidence.length > 0 && (
                 <div className="mt-6 space-y-2">
-                  <p className="text-sm font-semibold text-text-secondary mb-3">
+                  <p className="text-base font-semibold text-text-secondary mb-3">
                     Attached Files ({strDraft.evidence.length})
                   </p>
                   {strDraft.evidence.map((file, idx) => (
@@ -886,7 +886,7 @@ export default function CreateSTR() {
                       className="flex items-center justify-between p-3 bg-bg-secondary rounded-lg"
                     >
                       <div>
-                        <p className="text-sm">
+                        <p className="text-base">
                           {file.type.startsWith("image/") ? "🖼️" : "📄"} {file.name} ({(file.size / 1024).toFixed(1)} KB)
                         </p>
                         <p className="text-xs text-text-secondary mt-1">
@@ -896,7 +896,7 @@ export default function CreateSTR() {
                       {!isReadOnly && (
                         <button
                           onClick={() => void removeEvidence(idx)}
-                          className="text-danger-600 hover:text-danger-700 text-sm font-semibold"
+                          className="text-danger-600 hover:text-danger-700 text-base font-semibold"
                           disabled={evidenceUploading}
                         >
                           Remove
@@ -925,7 +925,7 @@ export default function CreateSTR() {
                   Digital Signature & Legal Certification
                 </h3>
                 <div className="p-4 bg-bg-secondary rounded-lg mb-4">
-                  <p className="text-sm font-semibold mb-2">
+                  <p className="text-base font-semibold mb-2">
                     ⚖️ Legal Statement
                   </p>
                   <p className="text-xs text-text-secondary leading-relaxed">
@@ -944,7 +944,7 @@ export default function CreateSTR() {
                     disabled={isReadOnly}
                     className="mt-1"
                   />
-                  <span className="text-sm text-text-primary">
+                  <span className="text-base text-text-primary">
                     I confirm and agree to the legal statement above. I
                     authenticate this submission as accurate and complete.
                   </span>
@@ -964,7 +964,7 @@ export default function CreateSTR() {
                 <h3 className="heading-4 text-primary m-0 mb-4">
                   Submission Summary
                 </h3>
-                <div className="space-y-2 text-sm">
+                <div className="space-y-2 text-base">
                   <div className="flex justify-between">
                     <span className="text-text-secondary">
                       Transaction Amount:
@@ -1007,7 +1007,7 @@ export default function CreateSTR() {
         <div className="lg:col-span-1 space-y-4">
           <Card>
             <h4 className="heading-6 text-primary m-0 mb-3">Progress</h4>
-            <div className="space-y-2 text-sm">
+            <div className="space-y-2 text-base">
               <div className="flex items-center justify-between">
                 <span className="text-text-secondary">Current Step:</span>
                 <Badge variant="primary">
@@ -1165,7 +1165,7 @@ export default function CreateSTR() {
             message="This is a legally binding submission. Once submitted, it cannot be withdrawn."
           />
           <Card noPadding>
-            <div className="space-y-2 text-sm">
+            <div className="space-y-2 text-base">
               <div className="flex justify-between">
                 <span className="text-text-secondary">STR ID:</span>
                 <span className="font-mono font-semibold">

@@ -717,7 +717,7 @@ export default function AlertManagement() {
         }
       >
         {selectedAlert && (
-          <div className="space-y-4 text-sm">
+          <div className="space-y-4 text-base">
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <p className="text-xs text-text-secondary">Customer</p>
@@ -790,13 +790,13 @@ export default function AlertManagement() {
         {selectedAlert && (
           <div className="space-y-4">
             <div>
-              <p className="text-sm text-text-secondary mb-2">
+              <p className="text-base text-text-secondary mb-2">
                 Alert ID: <span className="font-mono text-primary">{selectedAlert.id}</span>
               </p>
-              <p className="text-sm text-text-secondary mb-2">
+              <p className="text-base text-text-secondary mb-2">
                 Current Status: <Badge variant="primary">{selectedAlert.lifecycleStage}</Badge>
               </p>
-              <p className="text-sm text-text-secondary mb-2">
+              <p className="text-base text-text-secondary mb-2">
                 New Status:{" "}
                 <Badge variant={getLifecycleColor(pendingTransition)}>
                   {pendingTransition}
@@ -805,10 +805,10 @@ export default function AlertManagement() {
             </div>
 
             <div className="bg-bg-secondary p-4 rounded-lg">
-              <p className="text-sm font-semibold text-primary mb-3">
+              <p className="text-base font-semibold text-primary mb-3">
                 Alert Details
               </p>
-              <div className="space-y-2 text-sm">
+              <div className="space-y-2 text-base">
                 <p>
                   <span className="text-text-secondary">Institution:</span>{" "}
                   <span className="font-semibold">{selectedAlert.institution}</span>
@@ -833,7 +833,7 @@ export default function AlertManagement() {
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-primary mb-2">
+              <label className="block text-base font-semibold text-primary mb-2">
                 Transition Notes (Optional)
               </label>
               <textarea

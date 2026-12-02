@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components";
@@ -44,8 +44,29 @@ function getNormalizePath(pathname: string): string {
   return pathname.split("?")[0].split("#")[0];
 }
 
+const themeChangeEvent = "aml-theme-change";
+
+function subscribeToTheme(onStoreChange: () => void) {
+  window.addEventListener(themeChangeEvent, onStoreChange);
+  return () => window.removeEventListener(themeChangeEvent, onStoreChange);
+}
+
+function getThemeSnapshot() {
+  return document.documentElement.dataset.theme === "light";
+}
+
+function getServerThemeSnapshot() {
+  return false;
+}
+
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const { user, isLoading, logout } = useAuth();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const isLightMode = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
   const pathname = usePathname();
   const router = useRouter();
   const normalizedPath = getNormalizePath(pathname);
@@ -57,6 +78,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       router.replace("/login");
     }
   }, [isLoading, isPublicRoute, router, user]);
+
+  const toggleTheme = () => {
+    const theme = isLightMode ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    localStorage.setItem("aml-theme", theme);
+    window.dispatchEvent(new Event(themeChangeEvent));
+  };
 
   // Don't render shell on public auth pages
   if (isPublicRoute) {
@@ -98,9 +127,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen bg-bg-primary">
       {/* Sidebar */}
       <aside
-        className="w-60 bg-bg-sidebar border-r border-border-default flex flex-col justify-between shrink-0"
+        className={`bg-bg-sidebar border-r border-border-default shrink-0 transition-all duration-300 overflow-hidden ${
+          isSidebarOpen ? "w-60 opacity-100" : "w-0 opacity-0 border-none"
+        }`}
         style={{ fontFamily: "var(--font-body)" }}
       >
+        <div className="w-60 flex flex-col justify-between h-full">
         {/* Logo & Title */}
         <div className="p-6">
           <Link href="/" className="flex items-center gap-3 mb-8 hover:opacity-80 transition-opacity">
@@ -175,14 +207,25 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             </Button>
           </div>
         )}
+        </div>
       </aside>
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col overflow-hidden">
         {/* Header with Breadcrumbs */}
-        <header className="bg-bg-secondary border-b border-border-default px-8 py-4 sticky top-0 z-40">
+        <header className="bg-bg-secondary border-b border-border-default px-8 py-4 sticky top-0 z-40 transition-all duration-300">
           <div className="flex items-center justify-between mb-4">
-            <nav className="flex items-center gap-2 text-sm">
+            <div className="flex items-center gap-4">
+              <button
+                onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+                className="p-1.5 -ml-1.5 rounded-md hover:bg-bg-primary text-text-secondary transition-colors"
+                aria-label="Toggle Sidebar"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+              <nav className="flex items-center gap-2 text-sm">
               {breadcrumbs.map((breadcrumb, idx) => (
                 <div key={breadcrumb.href} className="flex items-center gap-2">
                   {idx > 0 && <span className="text-text-tertiary">/</span>}
@@ -201,7 +244,19 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   </Link>
                 </div>
               ))}
-            </nav>
+              </nav>
+            </div>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="inline-flex items-center gap-2 rounded-lg border border-border-default bg-bg-tertiary px-3 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+              aria-label={`Switch to ${isLightMode ? "dark" : "light"} mode`}
+              aria-pressed={isLightMode}
+              title={`Switch to ${isLightMode ? "dark" : "light"} mode`}
+            >
+              <span aria-hidden="true">{isLightMode ? "🌙" : "☀️"}</span>
+              <span>{isLightMode ? "Dark mode" : "Light mode"}</span>
+            </button>
             {/* <div className="text-xs text-text-tertiary">
               {new Date().toLocaleTimeString("en-NG")}
             </div> */}

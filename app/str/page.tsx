@@ -145,7 +145,7 @@ export default function STRPage() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-sm text-text-secondary">
+          <div className="flex items-center justify-between text-base text-text-secondary">
             <span>
               Showing <strong>{submissions.length}</strong> of{" "}
               <strong>{totalSubmissions}</strong> submissions
@@ -218,22 +218,22 @@ export default function STRPage() {
                     className="border-b border-border hover:bg-bg-secondary cursor-pointer transition-colors"
                   >
                     <td className="p-4">
-                      <div className="font-semibold text-text-primary text-sm">
+                      <div className="font-semibold text-text-primary text-base">
                         {item.id}
                       </div>
                     </td>
                     <td className="p-4">
-                      <div className="text-sm text-text-primary">
+                      <div className="text-base text-text-primary">
                         {item.customerName}
                       </div>
                     </td>
                     <td className="p-4">
-                      <div className="text-sm text-text-primary font-mono">
+                      <div className="text-base text-text-primary font-mono">
                         {item.accountNumber}
                       </div>
                     </td>
                     <td className="p-4">
-                      <div className="text-sm text-text-primary font-semibold">
+                      <div className="text-base text-text-primary font-semibold">
                         {formatNGN(item.transactionAmount)}
                       </div>
                     </td>
@@ -248,12 +248,12 @@ export default function STRPage() {
                       </Badge>
                     </td>
                     <td className="p-4">
-                      <div className="text-sm text-text-primary">
+                      <div className="text-base text-text-primary">
                         {item.submittingFinancialInstitution}
                       </div>
                     </td>
                     <td className="p-4">
-                      <div className="text-sm text-text-primary">
+                      <div className="text-base text-text-primary">
                         {item.submittedDate
                           ? formatDateNG(new Date(item.submittedDate))
                           : "—"}
@@ -274,7 +274,7 @@ export default function STRPage() {
             <button
               onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
               disabled={currentPage === 1}
-              className="px-4 py-2 rounded-lg bg-bg-secondary text-text-primary disabled:opacity-50 disabled:cursor-not-allowed hover:bg-border transition-colors text-sm font-medium"
+              className="px-4 py-2 rounded-lg bg-bg-secondary text-text-primary disabled:opacity-50 disabled:cursor-not-allowed hover:bg-border transition-colors text-base font-medium"
             >
               ← Previous
             </button>
@@ -285,7 +285,7 @@ export default function STRPage() {
                   <button
                     key={page}
                     onClick={() => setCurrentPage(page)}
-                    className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
+                    className={`px-3 py-1 rounded text-base font-medium transition-colors ${
                       currentPage === page
                         ? "bg-primary text-white"
                         : "bg-bg-secondary text-text-primary hover:bg-border"
@@ -302,7 +302,7 @@ export default function STRPage() {
                 setCurrentPage(Math.min(totalPages, currentPage + 1))
               }
               disabled={currentPage === totalPages}
-              className="px-4 py-2 rounded-lg bg-bg-secondary text-text-primary disabled:opacity-50 disabled:cursor-not-allowed hover:bg-border transition-colors text-sm font-medium"
+              className="px-4 py-2 rounded-lg bg-bg-secondary text-text-primary disabled:opacity-50 disabled:cursor-not-allowed hover:bg-border transition-colors text-base font-medium"
             >
               Next →
             </button>

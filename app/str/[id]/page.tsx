@@ -141,7 +141,7 @@ export default function STRDetail() {
         <div className="mb-6">
           <button
             onClick={() => router.back()}
-            className="text-primary hover:text-primary-dark text-sm font-medium"
+            className="text-primary hover:text-primary-dark text-base font-medium"
           >
             ← Back to STRs
           </button>
@@ -157,7 +157,7 @@ export default function STRDetail() {
         <div className="mb-6">
           <button
             onClick={() => router.back()}
-            className="text-primary hover:text-primary-dark text-sm font-medium"
+            className="text-primary hover:text-primary-dark text-base font-medium"
           >
             ← Back to STRs
           </button>
@@ -178,7 +178,7 @@ export default function STRDetail() {
         <div>
           <button
             onClick={() => router.back()}
-            className="text-primary hover:text-primary-dark text-sm font-medium mb-3"
+            className="text-primary hover:text-primary-dark text-base font-medium mb-3"
           >
             ← Back to STRs
           </button>
@@ -266,7 +266,7 @@ export default function STRDetail() {
                   >
                     <div className="flex items-start justify-between mb-2">
                       <div>
-                        <p className="font-semibold text-sm">Transaction {idx + 1}</p>
+                        <p className="font-semibold text-base">Transaction {idx + 1}</p>
                         <p className="text-xs text-text-secondary mt-1">
                           ID: {tx.id}
                         </p>
@@ -309,7 +309,7 @@ export default function STRDetail() {
                   >
                     <div className="flex items-start justify-between mb-2">
                       <div>
-                        <p className="font-semibold text-sm">{rule.ruleName}</p>
+                        <p className="font-semibold text-base">{rule.ruleName}</p>
                         <p className="text-xs text-text-secondary mt-1">
                           {rule.description}
                         </p>
@@ -337,7 +337,7 @@ export default function STRDetail() {
                     className="p-3 bg-bg-secondary rounded-lg border border-border"
                   >
                     <div className="flex items-start justify-between mb-2">
-                      <p className="font-semibold text-sm">{dev.metric}</p>
+                      <p className="font-semibold text-base">{dev.metric}</p>
                       <Badge
                         variant={
                           dev.riskLevel?.toLowerCase() === "critical"
@@ -378,7 +378,7 @@ export default function STRDetail() {
               <h3 className="heading-4 text-primary m-0 mb-4">
                 Suspicion Narrative
               </h3>
-              <div className="p-4 bg-bg-secondary rounded-lg text-sm text-text-primary leading-relaxed whitespace-pre-wrap">
+              <div className="p-4 bg-bg-secondary rounded-lg text-base text-text-primary leading-relaxed whitespace-pre-wrap">
                 {strData.narrative}
               </div>
             </Card>
@@ -401,7 +401,7 @@ export default function STRDetail() {
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
-                        <p className="font-semibold text-sm text-text-primary break-all">
+                        <p className="font-semibold text-base text-text-primary break-all">
                           {isImageEvidence(documentPath)
                             ? "🖼️"
                             : isPdfEvidence(documentPath)
@@ -433,7 +433,7 @@ export default function STRDetail() {
               <h3 className="heading-4 text-primary m-0 mb-4">
                 Description of Suspicion
               </h3>
-              <div className="p-4 bg-bg-secondary rounded-lg text-sm text-text-primary leading-relaxed whitespace-pre-wrap">
+              <div className="p-4 bg-bg-secondary rounded-lg text-base text-text-primary leading-relaxed whitespace-pre-wrap">
                 {strData.descriptionOfSuspicion}
               </div>
             </Card>
@@ -445,7 +445,7 @@ export default function STRDetail() {
           {/* Status Information */}
           <Card>
             <h4 className="heading-6 text-primary m-0 mb-3">Status Information</h4>
-            <div className="space-y-3 text-sm">
+            <div className="space-y-3 text-base">
               <div>
                 <p className="text-text-secondary mb-1">Current Status</p>
                 <Badge variant={getStatusColor(strData.status)}>

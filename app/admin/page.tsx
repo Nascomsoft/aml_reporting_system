@@ -354,7 +354,7 @@ export default function AdminPage() {
                     <span className="text-text-secondary">Total</span>
                     <span className="heading-3 text-primary m-0">{adminMetrics.data.monitoredInstitutions}</span>
                   </div>
-                  <div className="text-sm text-text-secondary">Financial institutions under monitoring</div>
+                  <div className="text-base text-text-secondary">Financial institutions under monitoring</div>
                 </div>
               </Card>
 
@@ -365,7 +365,7 @@ export default function AdminPage() {
                     <span className="text-text-secondary">Total</span>
                     <span className="heading-3 text-primary m-0">{adminMetrics.data.totalRules}</span>
                   </div>
-                  <div className="text-sm text-text-secondary">AML detection rules in production</div>
+                  <div className="text-base text-text-secondary">AML detection rules in production</div>
                 </div>
               </Card>
 
@@ -376,7 +376,7 @@ export default function AdminPage() {
                     <span className="text-text-secondary">Generated</span>
                     <span className="heading-3 text-primary m-0">{adminMetrics.data.totalAlerts.toLocaleString()}</span>
                   </div>
-                  <div className="text-sm text-text-secondary">Lifetime system-wide detections</div>
+                  <div className="text-base text-text-secondary">Lifetime system-wide detections</div>
                 </div>
               </Card>
             </div>
@@ -389,8 +389,8 @@ export default function AdminPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <div className="flex justify-between mb-2">
-                    <span className="text-sm font-semibold text-text-secondary">System Uptime</span>
-                    <span className="text-sm font-semibold text-accent-600">{adminMetrics.data.systemUptime}</span>
+                    <span className="text-base font-semibold text-text-secondary">System Uptime</span>
+                    <span className="text-base font-semibold text-accent-600">{adminMetrics.data.systemUptime}</span>
                   </div>
                   <div className="w-full bg-bg-secondary rounded-full h-2">
                     <div className="w-full h-2 bg-accent-600 rounded-full" />
@@ -398,15 +398,15 @@ export default function AdminPage() {
                 </div>
                 <div>
                   <div className="flex justify-between mb-2">
-                    <span className="text-sm font-semibold text-text-secondary">Rule Effectiveness</span>
-                    <span className="text-sm font-semibold text-accent-600">{adminMetrics.data.ruleEffectiveness}</span>
+                    <span className="text-base font-semibold text-text-secondary">Rule Effectiveness</span>
+                    <span className="text-base font-semibold text-accent-600">{adminMetrics.data.ruleEffectiveness}</span>
                   </div>
                   <div className="w-full bg-bg-secondary rounded-full h-2">
                     <div className="w-11/12 h-2 bg-accent-600 rounded-full" />
                   </div>
                 </div>
               </div>
-              <div className="mt-4 text-sm text-text-secondary">
+              <div className="mt-4 text-base text-text-secondary">
                 Last backup: {new Date(adminMetrics.data.lastBackupTime).toLocaleString()}
               </div>
             </Card>
@@ -582,7 +582,7 @@ export default function AdminPage() {
                   header: "Time",
                   width: "18%",
                   render: (value) => (
-                    <span className="text-sm text-text-secondary">{value}</span>
+                    <span className="text-base text-text-secondary">{value}</span>
                   ),
                 },
                 {
@@ -632,7 +632,7 @@ export default function AdminPage() {
                   header: "Description",
                   width: "25%",
                   render: (value) => (
-                    <span className="text-sm text-text-secondary">{value}</span>
+                    <span className="text-base text-text-secondary">{value}</span>
                   ),
                 },
                 {
@@ -728,7 +728,7 @@ export default function AdminPage() {
                   header: "Last Login",
                   width: "20%",
                   render: (value) => (
-                    <span className="text-sm text-text-secondary">{value}</span>
+                    <span className="text-base text-text-secondary">{value}</span>
                   ),
                 },
               ]}

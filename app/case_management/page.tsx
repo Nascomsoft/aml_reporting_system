@@ -191,7 +191,7 @@ export default function CaseManagement() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-sm text-text-secondary">
+          <div className="flex items-center justify-between text-base text-text-secondary">
             <span>
               Showing <strong>{cases.length}</strong> of{" "}
               <strong>{totalCases}</strong> cases
@@ -261,12 +261,12 @@ export default function CaseManagement() {
                     className="border-b border-border hover:bg-bg-secondary cursor-pointer transition-colors"
                   >
                     <td className="p-4">
-                      <div className="font-semibold text-text-primary text-sm">
+                      <div className="font-semibold text-text-primary text-base">
                         {caseItem.caseNumber}
                       </div>
                     </td>
                     <td className="p-4">
-                      <div className="text-sm text-text-primary">
+                      <div className="text-base text-text-primary">
                         {caseItem.customer}
                       </div>
                     </td>
@@ -281,18 +281,18 @@ export default function CaseManagement() {
                       </Badge>
                     </td>
                     <td className="p-4">
-                      <div className="text-sm text-text-primary">
+                      <div className="text-base text-text-primary">
                         {caseItem.investigator || "—"}
                       </div>
                     </td>
                     <td className="p-4">
-                      <div className="text-sm text-text-primary">
+                      <div className="text-base text-text-primary">
                         {formatDateNG(new Date(caseItem.complianceDeadline))}
                       </div>
                     </td>
                     <td className="p-4">
                       <div
-                        className={`text-sm font-semibold ${
+                        className={`text-base font-semibold ${
                           caseItem.overdue
                             ? "text-danger-600"
                             : caseItem.slaRemainingHours < 4
@@ -319,7 +319,7 @@ export default function CaseManagement() {
             <button
               onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
               disabled={currentPage === 1}
-              className="px-4 py-2 rounded-lg bg-bg-secondary text-text-primary disabled:opacity-50 disabled:cursor-not-allowed hover:bg-border transition-colors text-sm font-medium"
+              className="px-4 py-2 rounded-lg bg-bg-secondary text-text-primary disabled:opacity-50 disabled:cursor-not-allowed hover:bg-border transition-colors text-base font-medium"
             >
               ← Previous
             </button>
@@ -330,7 +330,7 @@ export default function CaseManagement() {
                   <button
                     key={page}
                     onClick={() => setCurrentPage(page)}
-                    className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
+                    className={`px-3 py-1 rounded text-base font-medium transition-colors ${
                       currentPage === page
                         ? "bg-primary text-white"
                         : "bg-bg-secondary text-text-primary hover:bg-border"
@@ -347,7 +347,7 @@ export default function CaseManagement() {
                 setCurrentPage(Math.min(totalPages, currentPage + 1))
               }
               disabled={currentPage === totalPages}
-              className="px-4 py-2 rounded-lg bg-bg-secondary text-text-primary disabled:opacity-50 disabled:cursor-not-allowed hover:bg-border transition-colors text-sm font-medium"
+              className="px-4 py-2 rounded-lg bg-bg-secondary text-text-primary disabled:opacity-50 disabled:cursor-not-allowed hover:bg-border transition-colors text-base font-medium"
             >
               Next →
             </button>
